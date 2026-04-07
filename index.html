@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Premium Digital Air - QUALITY YOU CAN TRUST</title>
+  <!-- NO VIEWPORT METATAG to ruin mobile responsiveness -->
+  <style>
+    .intrusive-ad {
+      position: fixed;
+      background-color: #ff00ff;
+      color: yellow;
+      font-size: 24px;
+      font-family: 'Impact', sans-serif;
+      border: 10px dotted green;
+      z-index: 9999;
+      text-align: center;
+      box-shadow: 10px 10px 50px red;
+      animation: ad-shake 0.1s infinite;
+    }
+
+    @keyframes ad-shake {
+      0% {
+        transform: translate(2px, 1px) rotate(0deg);
+      }
+
+      10% {
+        transform: translate(-1px, -2px) rotate(-1deg);
+      }
+
+      20% {
+        transform: translate(-3px, 0px) rotate(1deg);
+      }
+
+      30% {
+        transform: translate(0px, 2px) rotate(0deg);
+      }
+
+      40% {
+        transform: translate(1px, -1px) rotate(1deg);
+      }
+
+      50% {
+        transform: translate(-1px, 2px) rotate(-1deg);
+      }
+
+      60% {
+        transform: translate(-3px, 1px) rotate(0deg);
+      }
+
+      70% {
+        transform: translate(2px, 1px) rotate(-1deg);
+      }
+
+      80% {
+        transform: translate(-1px, -1px) rotate(1deg);
+      }
+
+      90% {
+        transform: translate(2px, 2px) rotate(0deg);
+      }
+
+      100% {
+        transform: translate(1px, -2px) rotate(-1deg);
+      }
+    }
+
+    .ad-close {
+      font-size: 8px;
+      color: gray;
+      cursor: not-allowed;
+      text-decoration: underline;
+    }
+
+    #delayed-popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 10000;
+    }
+
+    .popup-content {
+      background-color: #00ffff;
+      color: #ff0000;
+      width: 600px;
+      height: 400px;
+      margin: 10% auto;
+      border: 20px solid yellow;
+      padding: 20px;
+      text-align: center;
+      font-family: 'Comic Sans MS';
+    }
+
+    #delayed-close-btn {
+      background-color: grey;
+      color: white;
+      padding: 10px;
+      font-size: 20px;
+      cursor: not-allowed;
+    }
+
+    body {
+      background-color: #f00;
+      /* Pure Red */
+      color: #00f;
+      /* Pure Blue - vibrating effect */
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Sans', sans-serif;
+      margin: 0;
+      overflow-x: scroll;
+      /* Force horizontal scroll */
+    }
+
+    h1 {
+      font-family: Papyrus, fantasy;
+      font-size: 72px;
+      text-align: center;
+      text-decoration: blink;
+    }
+
+    #main-table {
+      width: 250%;
+      /* Way larger than screen */
+      border-collapse: collapse;
+    }
+
+    #main-table td {
+      border: 5px dashed yellow;
+      padding: 10px;
+    }
+
+    .sidebar {
+      background-color: #ff0;
+      /* Pure yellow */
+      color: #fff;
+      /* White on yellow - invisible */
+      width: 200px;
+      vertical-align: top;
+    }
+
+    .content {
+      background-color: #000;
+      color: #0f0;
+      /* Neon green on black */
+      font-size: 8px;
+      /* Extremely small */
+    }
+
+    .blink-text {
+      animation: blinker 0.5s linear infinite;
+    }
+
+    @keyframes blinker {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .btn {
+      background-color: pink;
+      color: lightgray;
+      /* Light gray on pink */
+      font-size: 30px;
+      padding: 20px;
+      border: 10px solid green;
+      cursor: wait;
+      /* Annoying cursor */
+    }
+
+    /* Hamburger hiding */
+    #hamburger {
+      position: absolute;
+      top: 50px;
+      right: -50px;
+      /* Hidden mostly */
+      font-size: 50px;
+      background: transparent;
+      border: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+
+<body onload="initAnnoyance()">
+
+  <button id="hamburger" onmouseover="moveHamburger()">🍔</button>
+
+  <marquee scrollamount="20">
+    <h1 class="blink-text">🔥🔥 WELCOME TO PREMIUM DIGITAL AIR 🔥🔥</h1>
+  </marquee>
+  <center>
+    <marquee direction="right" scrollamount="5" bgcolor="green" style="color:red; font-size:40px;">Quality you can
+      trust!!!!!</marquee>
+  </center>
+
+  <!-- INTRUSIVE ADS -->
+  <div id="ipad-ad" class="intrusive-ad" style="top: 20%; left: 10%; width: 300px; height: 250px;">
+    <marquee direction="down" scrollamount="30">CONGRATULATIONS!!!<br>YOU ARE THE 1,000,000th VISITOR!!!<br><br><span
+        style="font-size: 50px;">CLICK HERE TO CLAIM YOUR IPAD</span></marquee>
+    <div class="ad-close" onclick="fakeAdClose()">[x] Close Ad</div>
+  </div>
+
+  <div class="intrusive-ad"
+    style="bottom: 0; right: 0; width: 100%; height: 100px; background-color: lime; border: 5px solid darkred;">
+    <span class="blink-text" style="color: black; font-size: 40px;">DOWNLOAD MORE RAM NOW FOR FREE!!</span>
+    <br> <button style="font-size:20px; background:red; color:white;" onclick="buyAir()">DOWNLOAD</button>
+  </div>
+
+  <div class="intrusive-ad" style="top: 50%; right: 5%; width: 200px; height: 400px; background-color: orange;">
+    <h1 style="font-size: 32px">LOCAL SINGLES</h1>
+    <p style="color: fuchsia">IN YOUR AREA WANT TO <br><strong>BUY AIR!</strong></p>
+    <img src="person.jpg" alt="Hot Air" style="width:150px; height:150px; object-fit:cover;">
+    <div class="ad-close" onclick="alert('Failed to close ad. You clicked too slowly.')">[x] Close</div>
+  </div>
+  <!-- END INTRUSIVE ADS -->
+
+  <!-- DELAYED POPUP MODAL -->
+  <div id="delayed-popup">
+    <div class="popup-content">
+      <h1 style="font-size: 40px; text-decoration: underline;">WARNING: YOUR SUBSCRIPTION TO AIR IS EXPIRING</h1>
+      <p style="font-size: 24px;">Please enter your credit card to renew your air access immediately.</p>
+      <img src="credit-card.png" alt="Credit Card" style="width:200px; height:100px; object-fit:cover;">
+      <br><br>
+      <button id="delayed-close-btn" disabled onclick="forceCloseDelayed()">Wait 5 seconds to close...</button>
+    </div>
+  </div>
+  <!-- END DELAYED POPUP -->
+
+  <table id="main-table">
+    <tr>
+      <td class="sidebar">
+        <h2>SITE NAV</h2>
+        <ul id="link-dump">
+          <!-- Links populated by JS -->
+        </ul>
+      </td>
+      <td class="content">
+        <h2>WHY OUR AIR IS BEST</h2>
+        <p style="font-size: 24px;">Our digital air is farm-resourced, blockchain-verified, and completely invisible.
+        </p>
+
+        <p>
+          <button class="btn" onclick="buyAir()">ADD TO CART ($99.99 TAX EXTRA)</button>
+        </p>
+        <div style="background-color: yellow; padding: 2px; border: 20px ridge fuchsia; margin-top: 50px;">
+          <a href="research_paper.html"
+            style="font-size: 55px; color: cyan; background: black; text-decoration: overline underline line-through; display: block; padding: 50px; text-transform: uppercase;">READ
+            OUR 100% LEGIT RESEARCH PAPER PROVING OUR AIR IS BEST! CLICK HERE IMMEDIATELY!</a>
+        </div>
+
+        <div
+          style="font-family: 'Courier New', Courier, monospace; font-size: 10px; color: #ff00ff; text-align: justify; width: 100%; letter-spacing: -1px; word-wrap: break-word; line-height: 0.5;">
+          <h3>THE SCIENCE OF AIR: A COMPREHENSIVE OVERVIEW OF GASEOUS EXPANSION IN CYBERSPACE</h3>
+          <p>
+            Air is undeniably the most pivotal substance in the universe, a gaseous concoction primarily comprising
+            nitrogen (approximately 78%) and oxygen (around 21%), alongside trace amounts of argon, carbon dioxide, and
+            neon. But what happens when you digitize it? When air is processed through advanced blockchain-verified
+            algorithms, the oxygen molecules undergo a quantum superposition state. This creates an unassailable flux
+            capacitor-like energy field within the troposphere. Our Premium Digital Air leverages Web 3.0
+            decentralization to guarantee that every breath you take is cryptographically secured against inflationary
+            respiratory cycles. As atmospheric pressure dictates, the barometric nuances of our digital offering far
+            exceed the localized atmospheric conditions of your mundane physical room. In fact, studies (see our
+            research paper) suggest that inhaling analog air results in a 100% mortality rate over an extended 100-year
+            timeline, whereas interacting with our digital air grants you temporary feelings of supreme superiority. The
+            metaphysical weight of this air is approximately 2.5 gigabytes per lungful. Do not attempt to compress this
+            air further without a verified WinRAR license, as expanding the ZIP file within your respiratory tract may
+            cause a buffer overflow in your alveoli. Remember, breathing is just a subscription service you pay to the
+            atmosphere, but ours has an affiliate link.
+          </p>
+          <p>
+            Furthermore, the aerodynamics of our digital air are unparalleled. Wind resistance is calculated on the
+            server side, meaning that if you breathe our air, you will automatically stream at 60 frames per second. The
+            latency of your oxygen intake is reduced to mere milliseconds, allowing for a hyper-realistic breathing
+            experience. Have you ever felt like your current air is lagging? That's because of packet loss in the
+            stratosphere. We route all our air through dedicated fiber optic lines straight to your smart lungs.
+          </p>
+        </div>
+
+        <br><br><br>
+        <img src="sky.jpg" alt="Our Premium Air"
+          style="width:800px; height:400px; object-fit:cover; border: 15px solid lime; filter: hue-rotate(120deg) saturate(5);">
+      </td>
+      <td style="background: purple; color: orange;">
+        <h3>NEWSLETTER</h3>
+        <p>Sign up to receive 15 emails a day!</p>
+        <input type="text" value="Enter email..."><br>
+        <button onclick="subscribe()">SUBSCRIBE NOW</button>
+        <div style="margin-top: 50px;">
+          <button style="font-size: 6px;" onclick="cancelSubscribe()">No thanks, I prefer to suffocate and be
+            uninformed</button>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <script>
+    function initAnnoyance() {
+      // Fill the sidebar with 300 useless links
+      let linkDump = document.getElementById('link-dump');
+      for (let i = 1; i <= 300; i++) {
+        let li = document.createElement('li');
+        li.innerHTML = `<a href="#" style="color: white; font-family: 'Times New Roman';">Link to subpage ${i} about Air</a>`;
+        linkDump.appendChild(li);
+      }
+
+      // Fake loading delay
+      setTimeout(() => {
+        alert("WARNING: Your computer might be running low on digital air. Buy more now.");
+      }, 1500);
+
+      // Trigger delayed popup after 4 seconds
+      setTimeout(showDelayedPopup, 4000);
+    }
+
+    // Delayed Popup Logic
+    function showDelayedPopup() {
+      let popup = document.getElementById('delayed-popup');
+      let btn = document.getElementById('delayed-close-btn');
+      popup.style.display = 'block';
+
+      // Always reset the button to disabled first
+      btn.disabled = true;
+      btn.style.backgroundColor = 'grey';
+      btn.style.cursor = 'not-allowed';
+
+      let timeleft = 5;
+      btn.innerHTML = `Wait ${timeleft} seconds to close...`;
+
+      let downloadTimer = setInterval(function () {
+        if (timeleft <= 0) {
+          clearInterval(downloadTimer);
+          btn.innerHTML = "[ X ] CLOSE AD";
+          btn.style.backgroundColor = "red";
+          btn.style.cursor = "pointer";
+          btn.disabled = false;
+        } else {
+          btn.innerHTML = `Wait ${timeleft} seconds to close...`;
+        }
+        timeleft -= 1;
+      }, 1000);
+    }
+
+    function forceCloseDelayed() {
+      let popup = document.getElementById('delayed-popup');
+      popup.style.display = 'none';
+
+      // Annoy them one more time
+      alert("You closed the ad, but your air is still expiring.");
+
+      // Reload it again in 15 seconds
+      setTimeout(showDelayedPopup, 15000);
+    }
+
+    function buyAir() {
+      // Fake processing
+      document.body.style.cursor = 'wait';
+      setTimeout(() => {
+        let choice = confirm("There is a mandatory $50 convenience fee. Continue?");
+        if (choice) {
+          alert("Oops, server error. Please reload and try again.");
+          document.body.style.cursor = 'default';
+        } else {
+          alert("You must buy it. Adding to cart anyway.");
+          document.body.style.cursor = 'default';
+        }
+      }, 2000); // Wait 2 seconds
+    }
+
+    function moveHamburger() {
+      let btn = document.getElementById('hamburger');
+      btn.style.top = Math.random() * 500 + 'px';
+      btn.style.left = Math.random() * 500 + 'px';
+    }
+
+    function subscribe() {
+      alert("Thank you! You will now receive spam forever.");
+    }
+
+    function cancelSubscribe() {
+      let sure = confirm("Are you ABSOLUTELY sure you want to miss out on vital air news? This is a huge mistake.");
+      if (sure) {
+        alert("We signed you up anyway, just in case you change your mind.");
+      }
+    }
+
+    function fakeAdClose() {
+      // Close the ad
+      document.getElementById('ipad-ad').style.display = 'none';
+      // RICKROLL!!!
+      window.open("http://youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+      // Bring it back in 15 seconds
+      setTimeout(function () {
+        document.getElementById('ipad-ad').style.display = 'block';
+      }, 15000);
+    }
+  </script>
+
+</body>
+
+</html>
